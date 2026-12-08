@@ -1,21 +1,30 @@
 /* CGIAR Climate Hub - themes, places, impact and community
  * ============================================================================
  * Draws the pages that follow the nav bar agreed with the Lexicon: the two
- * thematic channels, the feature channel, Where we work, Impact and Community.
- * Like app.js, each block looks for its own place on the page and does nothing
- * if the page does not have it.
+ * thematic channels, the feature channel, Where we work, Impact and Community,
+ * and the stories strip on Home. Like app.js, each block looks for its own place
+ * on the page and does nothing if the page does not have it.
  *
  * Nothing is typed into these pages by hand. Channels and places are matched
- * from catalogue.js and archive.js when a page loads; stories, results and
- * people come from content.js and stay empty until someone adds them there.
+ * from catalogue.js, archive.js and the stories in content.js when a page loads;
+ * stories, results, networks and people come from content.js.
  * ========================================================================== */
 (function () {
   'use strict';
   const H = window.HUB, U = window.HUB_UI, C = window.HUB_CONTENT, M = window.HUB_MAP;
   if (!H || !U || !C) return;
-  const $ = U.$, esc = U.esc, plural = U.plural;
-  const ALL = H.all.concat(U.ARCHIVE);
+  const $ = U.$, esc = U.esc, plural = U.plural, dmy = U.dmy;
   const nCountries = function (n) { return n + (n === 1 ? ' country' : ' countries'); };
+  const nStories = function (n) { return n + (n === 1 ? ' story' : ' stories'); };
+
+  /* Stories, in the same shape as catalogue items so they can sit on the same pages. */
+  const STORIES = (C.STORIES || []).map(function (s, i) {
+    return { id: 's' + i, isStory: true, type: 'story', title: s.title, url: s.url, issued: s.date,
+      blurb: s.summary, summary: s.summary, centre: s.centre, place: s.place, theme: s.theme,
+      themes: s.theme === 'cross' ? ['adaptation', 'mitigation'] : [s.theme],
+      countries: (s.countries || []).slice(), tags: [] };
+  });
+  const ALL = H.all.concat(U.ARCHIVE);
 
   /* ---------- Places ----------
    * A record's place field mixes countries with regions ("Kenya, Africa, Eastern
@@ -43,8 +52,8 @@
       });
   }
   const PLACES = {};
-  ALL.forEach(function (i) {
-    i.countries = countriesOf(i.geo);
+  ALL.forEach(function (i) { i.countries = countriesOf(i.geo); });
+  ALL.concat(STORIES).forEach(function (i) {
     i.countries.forEach(function (c) { (PLACES[c] = PLACES[c] || []).push(i); });
   });
   const PLACE_NAMES = Object.keys(PLACES).sort(function (a, b) {
@@ -68,6 +77,17 @@
     return C.FEATURE.terms.some(function (t) { return hay.indexOf(t) > -1; });
   }
 
+  /* ---------- Shared pieces ---------- */
+  function storyHTML(s) {
+    const chips = s.theme === 'cross' ? U.lensChip('cross') : U.lensChip(s.theme);
+    return '<a class="card story" href="' + esc(s.url) + '" target="_blank" rel="noopener">' +
+      '<div class="card-top">' + chips + '<span class="card-kind">Story</span>' +
+        (inFeature(s) ? '<span class="feature-tag">' + esc(C.FEATURE.label) + '</span>' : '') + '</div>' +
+      '<div class="card-title">' + esc(s.title) + '</div>' +
+      '<div class="card-blurb">' + esc(s.summary) + '</div>' +
+      '<div class="story-meta">' + esc(s.centre) + '<br>' + esc(s.place) + '</div>' +
+      '<div class="card-foot"><span>' + esc(dmy(s.issued)) + '</span><span class="go">Read &#8599;</span></div></a>';
+  }
   function chipsHTML(names, limit) {
     const shown = limit ? names.slice(0, limit) : names;
     return '<div class="chips">' + shown.map(function (n) {
@@ -99,30 +119,56 @@
     if (rest && rest.classList.contains('list-rest')) rest.hidden = false;
     b.parentNode.parentNode.removeChild(b.parentNode);
   });
+  /* A row for any item in a mixed list: catalogue, CGSpace or story. */
+  function anyRowHTML(item) {
+    if (item.isStory) {
+      return '<a class="row" href="' + esc(item.url) + '" target="_blank" rel="noopener"><div class="row-main">' +
+        '<div class="row-title">' + esc(item.title) + '</div>' +
+        '<div class="row-meta">Story &middot; ' + esc(item.centre) + ' &middot; ' + esc(dmy(item.issued)) + '</div></div>' +
+        '<div class="row-side">' + U.lensChip(item.theme) + '</div></a>';
+    }
+    if (item.fromCGSpace) {
+      const chips = (item.themes || []).map(function (t) { return U.lensChip(t); }).join('');
+      const meta = [item.kind, item.provider, item.year].filter(Boolean).map(esc).join(' &middot; ');
+      return '<a class="row" href="' + esc(item.url) + '" target="_blank" rel="noopener"><div class="row-main">' +
+        '<div class="row-title">' + esc(item.title) + '</div><div class="row-meta">' + meta + '</div></div>' +
+        (chips ? '<div class="row-side">' + chips + '</div>' : '') + '</a>';
+    }
+    return U.rowHTML(item);
+  }
 
   /* ---------- Home: start with a theme ---------- */
   (function themeDoors() {
     const host = $('#themeDoors');
     if (!host) return;
     const doors = Object.keys(C.CHANNELS).map(function (k) {
-      const ch = C.CHANNELS[k], items = ALL.filter(inTheme(k));
+      const ch = C.CHANNELS[k], items = ALL.filter(inTheme(k)), st = STORIES.filter(inTheme(k));
       return '<a class="door" href="' + esc(ch.page) + '">' +
         '<div class="door-kind">Thematic channel</div>' +
         '<div class="door-name">' + esc(ch.name) + '</div>' +
         '<div class="door-desc">' + esc(ch.lead) + '</div>' +
         '<div class="door-n">' + plural(items.filter(picked).length, 'hand-picked item') + ', ' +
-          items.filter(fromCGSpace).length + ' from CGSpace</div>' +
+          items.filter(fromCGSpace).length + ' from CGSpace and ' + nStories(st.length) + '</div>' +
         '<span class="door-go">Open the channel &rarr;</span></a>';
     });
-    const f = ALL.filter(inFeature);
+    const f = ALL.concat(STORIES).filter(inFeature);
     doors.push('<a class="door door-feature" href="' + esc(C.FEATURE.page) + '">' +
       '<div class="door-kind">In focus</div>' +
       '<div class="door-name">' + esc(C.FEATURE.label) + '</div>' +
-      '<div class="door-desc">The feature channel: what the site lists on ' + esc(C.FEATURE.label) +
+      '<div class="door-desc">The feature channel: stories and research on ' + esc(C.FEATURE.label) +
         ', drawn from the two channels.</div>' +
-      '<div class="door-n">' + plural(f.length, 'item') + ' in ' + nCountries(countriesIn(f).length) + '</div>' +
+      '<div class="door-n">' + plural(f.length, 'item') + ' across ' + nCountries(countriesIn(f).length) + '</div>' +
       '<span class="door-go">Open the feature &rarr;</span></a>');
     host.innerHTML = doors.join('');
+  })();
+
+  /* ---------- Home: the newest stories ---------- */
+  (function homeStories() {
+    const host = $('#homeStories');
+    if (!host) return;
+    host.innerHTML = '<div class="cards cards-3">' + STORIES.slice().sort(newestFirst).slice(0, 3).map(storyHTML).join('') + '</div>';
+    const n = $('#homeStoriesN');
+    if (n) n.textContent = STORIES.length;
   })();
 
   /* ---------- The map: Home and Where we work ----------
@@ -182,9 +228,7 @@
     const listHost = $('#placeList'), out = $('#placeProfile'), countEl = $('#placeCount');
     mapHost.innerHTML = '<div class="mapbox">' + mapHTML() + '</div>' + LEGEND;
     mapTips(mapHost.querySelector('.mapbox'));
-    if (countEl) {
-      countEl.textContent = nCountries(PLACE_NAMES.length) + ' have work listed on this site.';
-    }
+    if (countEl) countEl.textContent = nCountries(PLACE_NAMES.length) + ' have work listed on this site.';
     listHost.innerHTML = PLACE_NAMES.map(function (n) {
       return '<a class="placerow" href="' + esc(placeHref(n)) + '" data-n="' + esc(n) + '"><span>' + esc(n) +
         '</span><span class="placerow-n">' + PLACES[n].length + '</span></a>';
@@ -196,12 +240,13 @@
     function show(name, scroll) {
       const items = PLACES[name];
       if (!items) return;
-      const tools = items.filter(picked).filter(function (i) { return i.type !== 'publication'; });
-      const pubs = items.filter(picked).filter(function (i) { return i.type === 'publication'; }).sort(newestFirst);
+      const stories = items.filter(function (i) { return i.isStory; }).sort(newestFirst);
+      const tools = items.filter(function (i) { return !i.isStory && picked(i) && i.type !== 'publication'; });
+      const pubs = items.filter(function (i) { return !i.isStory && picked(i) && i.type === 'publication'; }).sort(newestFirst);
       const more = items.filter(fromCGSpace).sort(newestFirst);
-      const stories = (C.STORIES || []).filter(function (s) { return s.country === name; });
       const tier = tierOf(name);
       const facts = [plural(items.length, 'item') + ' listed'];
+      if (stories.length) facts.push(nStories(stories.length));
       Object.keys(C.CHANNELS).forEach(function (k) {
         const n = items.filter(inTheme(k)).length;
         if (n) facts.push(n + ' on ' + C.CHANNELS[k].name.toLowerCase());
@@ -209,14 +254,12 @@
       if (tier) facts.push('Climate Action Tier ' + tier + ' country');
       let html = '<div class="profile-head"><div class="section-label">Country page</div><h2>' + esc(name) + '</h2>' +
         '<p class="profile-facts">' + facts.map(esc).join(' &middot; ') + '</p></div>';
+      if (stories.length) html += section('Stories', '<div class="cards">' + stories.map(storyHTML).join('') + '</div>');
       if (tools.length) html += section('Tools and methods', '<div class="cards">' + tools.map(U.cardHTML).join('') + '</div>');
       if (pubs.length) html += section('Hand-picked publications', '<div class="rows">' + pubs.map(U.rowHTML).join('') + '</div>');
       if (more.length) {
         html += section('Research outputs on CGSpace', archiveListHTML(more, 8),
           'Open-access outputs filed under climate adaptation and mitigation whose CGSpace record names ' + esc(name) + ', newest first.');
-      }
-      if (stories.length) {
-        html += section('Stories', '<div class="cards">' + stories.map(storyHTML).join('') + '</div>');
       }
       html += section('People', '<p class="profile-note">No one is listed for ' + esc(name) +
         ' yet. <a href="community.html">Join the community</a> to be listed here.</p>');
@@ -258,78 +301,107 @@
     const key = main.getAttribute('data-channel'), ch = C.CHANNELS[key];
     if (!ch) return;
     const items = ALL.filter(inTheme(key));
+    const stories = STORIES.filter(inTheme(key)).sort(newestFirst);
     const tools = items.filter(picked).filter(function (i) { return i.type !== 'publication'; });
     const pubs = items.filter(picked).filter(function (i) { return i.type === 'publication'; }).sort(newestFirst);
     const more = items.filter(fromCGSpace).sort(newestFirst);
     const set = function (id, html) { const el = $(id); if (el) el.innerHTML = html; };
 
-    set('#chCount', '<strong>' + tools.length + '</strong> tools and methods, <strong>' + pubs.length +
+    set('#chCount', '<strong>' + stories.length + '</strong> ' + (stories.length === 1 ? 'story' : 'stories') + ', <strong>' +
+      tools.length + '</strong> tools and methods, <strong>' + pubs.length +
       '</strong> hand-picked publications and <strong>' + more.length + '</strong> recent outputs from CGSpace, across <strong>' +
-      countriesIn(items).length + '</strong> countries.');
+      countriesIn(items.concat(stories)).length + '</strong> countries.');
+    if (stories.length) set('#chStories', listHTML(stories, 6, storyHTML, 'cards'));
     set('#chTools', '<div class="cards">' + tools.map(U.cardHTML).join('') + '</div>');
     set('#chPubs', '<div class="rows">' + pubs.map(U.rowHTML).join('') + '</div>');
     set('#chArchive', archiveListHTML(more, 6));
     set('#chArchiveN', String(more.length));
-    set('#chPlaces', chipsHTML(countriesIn(items), 14));
-    const stories = (C.STORIES || []).filter(function (s) { return s.theme === key; });
-    if (stories.length) set('#chStories', '<div class="cards">' + stories.map(storyHTML).join('') + '</div>');
+    set('#chPlaces', chipsHTML(countriesIn(items.concat(stories)), 16));
   })();
 
   /* ---------- The feature channel ---------- */
   (function feature() {
     const host = $('#ftItems');
     if (!host) return;
+    const stories = STORIES.filter(inFeature).sort(newestFirst);
     const items = ALL.filter(inFeature).sort(newestFirst);
-    const tools = items.filter(picked).filter(function (i) { return i.type !== 'publication'; });
-    const pubs = items.filter(function (i) { return i.type === 'publication'; });
+    const everything = items.concat(stories);
     const count = $('#ftCount');
     if (count) {
-      count.innerHTML = '<strong>' + items.length + '</strong> ' + (items.length === 1 ? 'item' : 'items') +
-        ' on this site name ' + esc(C.FEATURE.label) + ', across <strong>' + countriesIn(items).length + '</strong> countries.';
+      count.innerHTML = '<strong>' + stories.length + '</strong> ' + (stories.length === 1 ? 'story' : 'stories') + ' and <strong>' +
+        items.length + '</strong> publications and research outputs on this site name ' + esc(C.FEATURE.label) +
+        ', across <strong>' + countriesIn(everything).length + '</strong> countries.';
     }
-    host.innerHTML = (tools.length ? '<div class="cards" style="margin-bottom:18px">' + tools.map(U.cardHTML).join('') + '</div>' : '') +
-      '<div class="rows">' + pubs.map(function (i) {
-        return i.fromCGSpace ? featureRowHTML(i) : U.rowHTML(i);
-      }).join('') + '</div>';
+    const st = $('#ftStories');
+    if (st) st.innerHTML = '<div class="cards">' + stories.map(storyHTML).join('') + '</div>';
+    host.innerHTML = '<div class="rows">' + items.map(anyRowHTML).join('') + '</div>';
     const pl = $('#ftPlaces');
-    if (pl) pl.innerHTML = chipsHTML(countriesIn(items));
+    if (pl) pl.innerHTML = chipsHTML(countriesIn(everything));
+    const resp = $('#ftResponse');
+    if (resp && C.FEATURE.response) {
+      resp.innerHTML = '<a href="' + esc(C.FEATURE.response.url) + '" target="_blank" rel="noopener">' + esc(C.FEATURE.response.text) + ' &#8599;</a>';
+    }
+    /* Country by country: every piece that names the country, stories first. */
+    const byc = $('#ftCountries');
+    if (byc) {
+      byc.innerHTML = countriesIn(everything).map(function (c) {
+        const list = everything.filter(function (i) { return i.countries.indexOf(c.name) > -1; })
+          .sort(function (a, b) { return (b.isStory ? 1 : 0) - (a.isStory ? 1 : 0) || newestFirst(a, b); });
+        const tier = tierOf(c.name);
+        return '<div class="cresp"><div class="cresp-head"><h3><a href="' + esc(placeHref(c.name)) + '">' + esc(c.name) + '</a></h3>' +
+          (tier ? '<span class="cresp-tier">Climate Action Tier ' + tier + '</span>' : '') + '</div>' +
+          '<ul class="cresp-list">' + list.map(function (i) {
+            const by = i.isStory ? i.centre : (i.centres && i.centres.length ? i.centres.join(', ') : i.provider);
+            return '<li><a href="' + esc(i.url) + '" target="_blank" rel="noopener">' + esc(i.title) + '</a>' +
+              '<span class="cresp-meta">' + (i.isStory ? 'Story' : esc(i.kind || 'Publication')) + ' &middot; ' + esc(by || '') +
+              (i.issued ? ' &middot; ' + esc(dmy(i.issued) || i.year || '') : '') + '</span></li>';
+          }).join('') + '</ul></div>';
+      }).join('');
+    }
   })();
-  /* A CGSpace row that also says which channels the item sits in. */
-  function featureRowHTML(item) {
-    const chips = (item.themes || []).map(function (t) { return U.lensChip(t); }).join('');
-    const meta = [item.kind, item.provider, item.year, item.countries.join(', ')].filter(Boolean).map(esc).join(' &middot; ');
-    return '<a class="row" href="' + esc(item.url) + '" target="_blank" rel="noopener"><div class="row-main">' +
-      '<div class="row-title">' + esc(item.title) + '</div><div class="row-meta">' + meta + '</div></div>' +
-      (chips ? '<div class="row-side">' + chips + '</div>' : '') + '</a>';
-  }
 
-  /* ---------- Impact: stories and measured results ---------- */
-  function storyHTML(s) {
-    const meta = [s.centre, s.country].filter(Boolean).map(esc).join(' &middot; ');
-    return '<a class="card" href="' + esc(s.url) + '" target="_blank" rel="noopener">' +
-      '<div class="card-top">' + U.lensChip(s.theme) + '<span class="card-kind">Story</span></div>' +
-      '<div class="card-title">' + esc(s.title) + '</div>' +
-      '<div class="card-blurb">' + esc(s.summary) + '</div>' +
-      '<div class="card-foot"><span>' + meta + '</span><span class="go">Read &#8599;</span></div></a>';
-  }
+  /* ---------- Impact: stories, with a filter, and measured results ---------- */
   (function impact() {
-    const st = $('#stories');
-    if (st && (C.STORIES || []).length) {
-      st.innerHTML = '<div class="cards">' + C.STORIES.map(storyHTML).join('') + '</div>';
+    const st = $('#storyList');
+    if (st && STORIES.length) {
+      const all = STORIES.slice().sort(newestFirst);
+      const filters = [['all', 'All', all.length]].concat(Object.keys(C.CHANNELS).map(function (k) {
+        return [k, C.CHANNELS[k].name, all.filter(inTheme(k)).length];
+      })).concat([['feature', C.FEATURE.label, all.filter(inFeature).length]]);
+      const bar = $('#storyFilters');
+      if (bar) {
+        bar.innerHTML = filters.map(function (f, i) {
+          return '<button type="button" class="sfilter" data-f="' + f[0] + '" aria-pressed="' + (i === 0) + '">' +
+            esc(f[1]) + ' <span>' + f[2] + '</span></button>';
+        }).join('');
+        bar.addEventListener('click', function (e) {
+          const b = e.target.closest ? e.target.closest('.sfilter') : null;
+          if (!b) return;
+          Array.prototype.forEach.call(bar.querySelectorAll('.sfilter'), function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+          draw(b.getAttribute('data-f'));
+        });
+      }
+      const draw = function (f) {
+        const list = f === 'all' ? all : f === 'feature' ? all.filter(inFeature) : all.filter(inTheme(f));
+        st.innerHTML = '<div class="cards">' + list.map(storyHTML).join('') + '</div>';
+      };
+      draw('all');
+      const n = $('#storiesN'); if (n) n.textContent = STORIES.length;
     }
     const rs = $('#results');
     if (rs && (C.RESULTS || []).length) {
       rs.innerHTML = '<div class="resultgrid">' + C.RESULTS.map(function (r) {
         return '<div class="result"><span class="result-n">' + esc(r.figure) + '</span><span class="result-l">' + esc(r.label) +
-          '</span><span class="result-src">' + (r.url ? '<a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.source) + '</a>' : esc(r.source)) +
-          (r.date ? ', ' + esc(U.dmy(r.date)) : '') + '</span></div>';
+          '</span>' + (r.scope ? '<span class="result-scope">' + esc(r.scope) + '</span>' : '') +
+          '<span class="result-src">Source: ' + (r.url ? '<a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.source) + '</a>' : esc(r.source)) +
+          (r.date ? ', ' + esc(dmy(r.date)) : '') + '</span></div>';
       }).join('') + '</div>';
     }
   })();
 
   /* ---------- Community ---------- */
   (function community() {
-    const ppl = $('#people');
+    const ppl = $('#peopleList');
     if (ppl && (C.PEOPLE || []).length) {
       ppl.innerHTML = '<div class="cards">' + C.PEOPLE.map(function (p) {
         return '<div class="card"><div class="card-top">' + (p.themes || []).map(U.lensChip).join('') + '</div>' +
@@ -337,6 +409,32 @@
           '<div class="card-blurb">' + esc((p.topics || []).join(', ')) + '</div>' +
           '<div class="card-foot"><span>' + [p.centre, p.country].filter(Boolean).map(esc).join(' &middot; ') + '</span></div></div>';
       }).join('') + '</div>';
+    }
+    const nets = $('#networks');
+    if (nets) {
+      nets.innerHTML = '<div class="cards cards-3">' + (C.NETWORKS || []).map(function (n) {
+        return '<a class="card" href="' + esc(n.url) + '" target="_blank" rel="noopener">' +
+          '<div class="card-top"><span class="card-kind">' + esc(n.who) + '</span></div>' +
+          '<div class="card-title">' + esc(n.name) + '</div>' +
+          '<div class="card-blurb">' + esc(n.desc) + '</div>' +
+          '<div class="card-foot"><span>' + esc(n.source) + (n.date ? ' &middot; ' + esc(dmy(n.date)) : '') +
+          '</span><span class="go">Open &#8599;</span></div></a>';
+      }).join('') + '</div>';
+    }
+    const ev = $('#events');
+    if (ev) {
+      ev.innerHTML = (C.EVENTS || []).map(function (e) {
+        return '<a class="eventrow" href="' + esc(e.url) + '" target="_blank" rel="noopener">' +
+          '<div class="eventrow-when"><strong>' + esc(e.date) + '</strong>' + esc(e.place) + '</div>' +
+          '<div><div class="eventrow-name">' + esc(e.name) + ' <span aria-hidden="true">&#8599;</span></div>' +
+          '<div class="eventrow-desc">' + esc(e.desc) + '</div></div></a>';
+      }).join('');
+    }
+    const fol = $('#follow');
+    if (fol) {
+      fol.innerHTML = (C.FOLLOW || []).map(function (f) {
+        return '<a class="centrelink" href="' + esc(f.url) + '" target="_blank" rel="noopener">' + esc(f.name) + ' <span aria-hidden="true">&#8599;</span></a>';
+      }).join('');
     }
     const centres = $('#centreLinks');
     if (centres) {

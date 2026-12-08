@@ -63,6 +63,7 @@ window.HUB = (function () {
 
   const V_V02   = 'Carried over from the v0.2 prototype, link checked when that was built';
   const V_1811  = "Read from the provider's own page on 18/11/2026";
+  const V_0812  = "Read from the publisher's own page on 08/12/2026";
 
   /* ---------- Tools and platforms ----------
      Filed as type 'method' so they sit with methods under "Tools and methods".
@@ -112,6 +113,64 @@ window.HUB = (function () {
 
   /* ---------- Publications ---------- */
   const publications = [
+    /* Added 08/12/2026 for the Lexicon version: El Niño analysis for the feature channel, and
+       two ILRI briefs for Mitigation. Each read on the publisher's own page that day. */
+    { id: 'e1', type: 'publication', kind: 'Blog post', title: 'El Niño is coming and the time for Malawi to prepare is running short',
+      provider: 'IFPRI', centres: ['IFPRI'], aow: 'aow2', lens: 'adaptation', geo: 'Malawi', year: 'October 2026', issued: '2026-10-05',
+      resolution: null, temporal: null, cadence: null, licence: null, formats: 'Web page',
+      url: 'https://www.ifpri.org/blog/el-nino-is-coming-and-the-time-for-malawi-to-prepare-is-running-short/', verified: V_0812,
+      blurb: 'Why Malawi should act before the 2026/27 season: drought-resilient farming, social protection made ready in advance, and government and partners working to keep food markets running.',
+      tags: ['El Niño', 'anticipatory action', 'drought', 'social protection', 'maize'] },
+
+    { id: 'e2', type: 'publication', kind: 'Blog post', title: 'Acting early to address shocks from El Niño and high commodities prices: What the evidence shows',
+      provider: 'IFPRI', centres: ['IFPRI'], aow: 'aow2', lens: 'adaptation', geo: 'Ethiopia, Kenya, Malawi, India', year: 'December 2026', issued: '2026-12-02',
+      resolution: null, temporal: null, cadence: null, licence: null, formats: 'Web page',
+      url: 'https://www.ifpri.org/blog/acting-early-to-address-shocks-from-el-nino-and-high-commodities-prices-what-the-evidence-shows/', verified: V_0812,
+      blurb: 'Cash given before or at the start of a shock costs less than aid given afterwards, the evidence suggests, though no study yet shows long-run gains from acting earlier.',
+      tags: ['El Niño', 'anticipatory action', 'cash transfers', 'food prices', 'early action'] },
+
+    { id: 'e3', type: 'publication', kind: 'Blog post', title: 'Double exposure: How El Niño and the Iran crisis are eroding food security',
+      provider: 'IFPRI', centres: ['IFPRI'], aow: 'aow2', lens: 'adaptation', geo: 'Malawi, Ethiopia', year: 'November 2026', issued: '2026-11-06',
+      resolution: null, temporal: null, cadence: null, licence: null, formats: 'Web page',
+      url: 'https://www.ifpri.org/blog/double-exposure-how-el-nino-and-the-iran-crisis-are-eroding-food-security/', verified: V_0812,
+      blurb: 'IFPRI modelling points to El Niño, more than market shocks from the conflict, as the main driver of projected farm losses and poverty risk in Malawi and Ethiopia.',
+      tags: ['El Niño', 'food security', 'fertilizer prices', 'modelling', 'safety nets'] },
+
+    { id: 'e4', type: 'publication', kind: 'Blog post', title: 'When El Niño meets fragility and conflict: Can emergency seed aid build resilience?',
+      provider: 'IFPRI', centres: ['IFPRI'], aow: 'aow2', lens: 'adaptation', geo: 'Ethiopia, Nigeria', year: 'November 2026', issued: '2026-11-02',
+      resolution: null, temporal: null, cadence: null, licence: 'CC BY 4.0', formats: 'Web page',
+      url: 'https://www.ifpri.org/blog/when-el-nino-meets-fragility-and-conflict-can-emergency-seed-aid-build-resilience/', verified: V_0812,
+      blurb: 'After a shock, farmers in fragile and conflict-affected areas more often struggle to afford seed than to find it. Seed aid works best when it is designed for local conditions.',
+      tags: ['El Niño', 'seed aid', 'conflict', 'fragility', 'seed systems'] },
+
+    { id: 'e5', type: 'publication', kind: 'News', title: 'What a stronger El Niño could mean for food systems',
+      provider: 'CGIAR', centres: ['Alliance of Bioversity and CIAT', 'IFPRI'], aow: 'aow2', lens: 'adaptation', geo: 'Malawi, Mozambique, India', year: 'June 2026', issued: '2026-06-26',
+      resolution: null, temporal: null, cadence: null, licence: null, formats: 'Web page',
+      url: 'https://www.cgiar.org/news-events/news/what-stronger-el-nino-could-mean-food-systems', verified: V_0812,
+      blurb: 'A reading of the GEOGLAM Crop Monitor report: El Niño conditions are likely to last into March 2027, with a 63 percent chance of very strong intensity, and Southern Africa\'s main maize season falls at the projected peak.',
+      tags: ['El Niño', 'crop monitoring', 'GEOGLAM', 'maize', 'Southern Africa'] },
+
+    { id: 'e6', type: 'publication', kind: 'News', title: 'The ENSO Outlook helps people turn climate information into anticipatory action',
+      provider: 'IWMI', centres: ['IWMI'], aow: 'aow2', lens: 'adaptation', geo: '', year: 'July 2026', issued: '2026-07-03',
+      resolution: null, temporal: null, cadence: null, licence: null, formats: 'Web page',
+      url: 'https://www.cgiar.org/news-events/news/enso-outlook-helps-people-turn-climate-information-anticipatory-action', verified: V_0812,
+      blurb: 'IWMI launched its ENSO Outlook to link El Niño and La Niña forecasts to flood, drought and water risks and help agencies prepare before the impacts arrive.',
+      tags: ['El Niño', 'ENSO', 'anticipatory action', 'early warning', 'platform'] },
+
+    { id: 'e7', type: 'publication', kind: 'Brief', title: 'Climate-smart cattle: Breeding for lower methane and higher productivity',
+      provider: 'ILRI', centres: ['ILRI'], aow: 'aow4', lens: 'mitigation', geo: '', year: 'March 2026', issued: '2026-03',
+      resolution: null, temporal: null, cadence: null, licence: 'Open access', formats: 'Brief',
+      url: 'https://www.ilri.org/knowledge/publications/climate-smart-cattle-breeding-lower-methane-and-higher-productivity', verified: V_0812,
+      blurb: 'How breeding cattle for lower methane emissions and higher productivity can serve as a climate-smart livestock approach.',
+      tags: ['methane', 'cattle', 'breeding', 'livestock', 'enteric emissions'] },
+
+    { id: 'e8', type: 'publication', kind: 'Brief', title: 'Climate-resilient feeds and forages: Improved forage production and animal nutrition for increased productivity, reduced emissions and improved livestock producer resilience',
+      provider: 'ILRI', centres: ['ILRI'], aow: 'aow4', lens: 'cross', geo: '', year: 'February 2026', issued: '2026-02',
+      resolution: null, temporal: null, cadence: null, licence: 'Open access', formats: 'Brief',
+      url: 'https://hdl.handle.net/10568/183369', verified: V_0812,
+      blurb: 'Forage production and animal nutrition as a route to more productive livestock, lower emissions and more resilient producers.',
+      tags: ['feeds', 'forages', 'livestock', 'emissions', 'resilience'] },
+
     { id: 'p13', type: 'publication', kind: 'Brief', title: 'A capitation model for bundling index-based livestock insurance with animal health services',
       provider: 'ILRI, via CGSpace', centres: ['ILRI'], aow: 'aow2', lens: 'adaptation', geo: 'Ethiopia, Kenya', year: 'September 2026', issued: '2026-09',
       resolution: null, temporal: null, cadence: null, licence: 'CC BY 4.0', formats: 'PDF',

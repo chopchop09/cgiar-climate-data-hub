@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>In focus: El Ni&ntilde;o | CGIAR Climate Hub</title>
-<meta name="description" content="The feature channel of the CGIAR Climate Hub: what the site lists on El Ni&ntilde;o, drawn from the adaptation and mitigation channels.">
+<meta name="description" content="The feature channel of the CGIAR Climate Hub: stories and research on El Ni&ntilde;o, drawn from the adaptation and mitigation channels.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CGIAR Climate Hub">
 <meta property="og:title" content="In focus: El Ni&ntilde;o | CGIAR Climate Hub">
-<meta property="og:description" content="The feature channel of the CGIAR Climate Hub: what the site lists on El Ni&ntilde;o, drawn from the adaptation and mitigation channels.">
+<meta property="og:description" content="The feature channel of the CGIAR Climate Hub: stories and research on El Ni&ntilde;o, drawn from the adaptation and mitigation channels.">
 </head>
 <body>
 <a href="#main" class="skip-link">Skip to main content</a>
@@ -54,45 +54,55 @@
 
 <main id="main" tabindex="-1">
 
+<div class="pagephoto pagephoto-strip">
+  <img src="assets/img/page-water-pan-zimbabwe-1400.jpg"
+       srcset="assets/img/page-water-pan-zimbabwe-800.jpg 800w, assets/img/page-water-pan-zimbabwe-1400.jpg 1400w, assets/img/page-water-pan-zimbabwe.jpg 2400w" sizes="100vw"
+       width="2400" height="1000" alt="A water pan reduced to a pool in dry grassland, Zimbabwe">
+  <span class="photo-cap" aria-hidden="true">A shrinking water pan in dry grassland, Zimbabwe, November 2014</span>
+</div>
+
 <div class="pagehead pagehead-feature">
   <div class="wrap">
     <div class="section-label">In focus</div>
     <h1>El Ni&ntilde;o</h1>
     <p>A feature channel brings one current issue to the front. It draws on what the Adaptation and Mitigation
-    channels already list, so nothing here is kept in two places.</p>
+    channels already list, so nothing here is kept in two places. CGIAR&rsquo;s overall response has a page of its own
+    on cgiar.org: <span id="ftResponse"></span></p>
     <p class="statline" id="ftCount"></p>
+    <p class="subnav"><a href="#ft-stories">Stories</a><a href="#ft-research">Analysis and research</a><a href="#ft-countries">Country by country</a></p>
   </div>
 </div>
 
-<section class="section">
+<section class="section" id="ft-stories">
   <div class="wrap">
     <div class="section-head">
-      <h2>What the site lists on El Ni&ntilde;o</h2>
-      <p>Every hand-picked item and CGSpace output on this site that names El Ni&ntilde;o in its title, summary or
+      <h2>Stories</h2>
+      <p>Stories from CGIAR centres and their partners that name El Ni&ntilde;o, newest first.</p>
+    </div>
+    <div id="ftStories"></div>
+  </div>
+</section>
+
+<section class="section tint" id="ft-research">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Analysis and research</h2>
+      <p>Hand-picked items and CGSpace outputs on this site that name El Ni&ntilde;o in their title, summary or
       subject terms, newest first.</p>
     </div>
     <div id="ftItems"></div>
   </div>
 </section>
 
-<section class="section tint">
+<section class="section" id="ft-countries">
   <div class="wrap">
     <div class="section-head">
-      <h2>Countries named</h2>
-      <p>Select a country for everything the site lists for it.</p>
+      <h2>Country by country</h2>
+      <p>Countries named in these pieces, with what the site lists for each. Select a country&rsquo;s name for its full page.</p>
     </div>
-    <div id="ftPlaces"></div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Country responses</h2>
-    </div>
-    <div class="empty awaiting"><strong>No country summaries yet.</strong> A summary of the response in each
-    country, with its partners, is shown here once it has a named source and a date.</div>
-    <div class="reviewnote"><span class="reviewnote-l">Review note</span><p>The funder user story describes a response page such as El Ni&ntilde;o with country summaries and partners. Nothing is drafted here, because I have no sourced summaries. Who would supply them, and from which record?</p></div>
+    <div id="ftPlaces" style="margin-bottom:22px"></div>
+    <div class="cresps" id="ftCountries"></div>
+    <div class="reviewnote"><span class="reviewnote-l">Review note</span><p>These lists come from the published pieces that name a country. For each country, the funder user story asks for a short summary of the response and its partners, written from a named source. Who would supply those summaries?</p></div>
   </div>
 </section>
 

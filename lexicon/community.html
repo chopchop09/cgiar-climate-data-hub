@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Community | CGIAR Climate Hub</title>
-<meta name="description" content="People working on climate across CGIAR: who works on what and where, and how to join.">
+<meta name="description" content="People and networks working on climate across CGIAR: who works on what and where, how to join, and what is coming up.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CGIAR Climate Hub">
 <meta property="og:title" content="Community | CGIAR Climate Hub">
-<meta property="og:description" content="People working on climate across CGIAR: who works on what and where, and how to join.">
+<meta property="og:description" content="People and networks working on climate across CGIAR: who works on what and where, how to join, and what is coming up.">
 </head>
 <body>
 <a href="#main" class="skip-link">Skip to main content</a>
@@ -54,12 +54,20 @@
 
 <main id="main" tabindex="-1">
 
+<div class="pagephoto pagephoto-strip">
+  <img src="assets/img/page-tree-nursery-ethiopia-1400.jpg"
+       srcset="assets/img/page-tree-nursery-ethiopia-800.jpg 800w, assets/img/page-tree-nursery-ethiopia-1400.jpg 1400w, assets/img/page-tree-nursery-ethiopia.jpg 2400w" sizes="100vw"
+       width="2400" height="1000" alt="Tree seedlings growing in tubes in a nursery in the central highlands of Ethiopia">
+  <span class="photo-cap" aria-hidden="true">A tree nursery, central highlands of Ethiopia</span>
+</div>
+
 <div class="pagehead">
   <div class="wrap">
     <div class="section-label">Community</div>
     <h1>People working on climate across CGIAR</h1>
-    <p>Find who works on what, and where. If you work on climate at a CGIAR centre or with one, add yourself.</p>
-    <p class="subnav"><a href="#who">Who is here</a><a href="#join">Join</a><a href="#elsewhere">Opportunities, events and news</a></p>
+    <p>Find who works on what, and where, and the networks you can join. If you work on climate at a CGIAR centre
+    or with one, add yourself.</p>
+    <p class="subnav"><a href="#who">Who is here</a><a href="#networks-sec">Networks</a><a href="#join">Join</a><a href="#coming-up">Coming up</a><a href="#follow-sec">Follow the work</a></p>
   </div>
 </div>
 
@@ -69,15 +77,25 @@
       <h2>Who is here</h2>
       <p>Members are listed with their centre, country, themes and what they work on.</p>
     </div>
-    <div id="people">
+    <div id="peopleList">
       <div class="empty awaiting"><strong>No one is listed yet.</strong> People appear here once they have joined
       and agreed to be listed.</div>
     </div>
-    <div class="reviewnote"><span class="reviewnote-l">Review note</span><p>On the call, the starting community was described as the taxonomy reviewers, the storytelling contributors, the old climate platform mailing list, Climate Action staff and the UNFCCC contacts. No names are shown here, because nobody on those lists has yet agreed to a public listing. I suggest we list only people who opt in, through the form below or by email.</p></div>
+    <div class="reviewnote"><span class="reviewnote-l">Review note</span><p>No names are listed, because nobody has yet agreed to a public listing. On the call, the starting community was described as the taxonomy reviewers, the storytelling contributors, the old climate platform mailing list, Climate Action staff and UNFCCC contacts. I suggest we list only people who opt in through the form below. Who reads climate@cgiar.org and keeps the list current? Michelle said that is on next year&rsquo;s work plan.</p></div>
   </div>
 </section>
 
-<section class="section tint" id="join">
+<section class="section tint" id="networks-sec">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Networks to join</h2>
+      <p>Existing CGIAR networks and channels on climate.</p>
+    </div>
+    <div id="networks"></div>
+  </div>
+</section>
+
+<section class="section" id="join">
   <div class="wrap narrow">
     <h2>Join the community</h2>
     <p>Fill this in and send it. It opens an email in your own mail program, addressed to
@@ -95,15 +113,27 @@
       <div class="field field-wide"><button class="btn" type="submit">Write the email</button>
         <span class="joindone" id="joinDone" hidden>Your mail program should now be open with the email ready to send.</span></div>
     </form>
-    <div class="reviewnote"><span class="reviewnote-l">Review note</span><p>The form is a stand-in that needs no server. Does someone read climate@cgiar.org, and who would keep the list current? Michelle said that is on next year&rsquo;s work plan.</p></div>
   </div>
 </section>
 
-<section class="section" id="elsewhere">
+<section class="section tint" id="coming-up">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Coming up</h2>
+      <p>Events with a confirmed date and an official page.</p>
+    </div>
+    <div id="events"></div>
+  </div>
+</section>
+
+<section class="section" id="follow-sec">
   <div class="wrap narrow">
-    <h2>Opportunities, events and news</h2>
-    <p>This version of the site keeps no list of its own for funding calls, jobs, events or news, because such a
-    list is only useful while someone keeps it current. They are on CGIAR&rsquo;s own pages:
+    <h2>Follow the work</h2>
+    <p>Where CGIAR and its centres publish their climate work.</p>
+    <div class="centrelinks" id="follow"></div>
+    <h3 style="margin-top:26px">Opportunities, jobs and news</h3>
+    <p>This version of the site keeps no list of its own for funding calls or jobs, because such a list is only useful
+    while someone keeps it current. They are on CGIAR&rsquo;s own pages:
     <a href="https://www.cgiar.org/careers" target="_blank" rel="noopener">careers</a>,
     <a href="https://www.cgiar.org/events" target="_blank" rel="noopener">events</a> and
     <a href="https://www.cgiar.org/news" target="_blank" rel="noopener">news</a>, and on each centre&rsquo;s site.</p>
